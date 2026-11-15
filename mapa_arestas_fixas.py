@@ -34,9 +34,9 @@ G = nx.Graph()
 # SUAS ARESTAS FIXAS / JÁ CONECTADAS
 # ==========================================
 arestas_fixas = [
+    
     ('Palmas', 'Paraíso do Tocantins'), 
     ('Palmas', 'Porto Nacional'), 
-    ('Palmas', 'Miranorte'),
     ('Aliança do Tocantins', 'Porto Nacional'), 
     ('Aliança do Tocantins', 'Gurupi'), 
     ('Gurupi', 'Alvorada'), 

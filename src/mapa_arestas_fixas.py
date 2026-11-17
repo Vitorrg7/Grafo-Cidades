@@ -108,4 +108,95 @@ pdf_nome = 'Mapa_MST_Arestas_Fixas_Tocantins.pdf'
 plt.savefig(pdf_nome, format='pdf', bbox_inches='tight')
 
 print(f"Sucesso absoluto! O arquivo '{pdf_nome}' foi gerado na sua pasta.")
+
+print("Gerando código LaTeX da Tabela da Região Norte conforme o mapa PDF...")
+
+# Coordenada de corte exata abaixo do eixo Colinas do Tocantins / Arapoema / Campos Lindos
+lat_corte_norte = -8.45
+
+linhas_norte = []
+total_km_norte = 0.0
+qtd_novos_norte = 0
+qtd_fixos_norte = 0
+
+arestas_norte_mapa = []
+for u, v, d in mst.edges(data=True):
+    y_u = posicoes[u][1]
+    y_v = posicoes[v][1]
+    # Inclui a aresta se ambos os municípios pertencem ao bloco Norte do mapa
+    if y_u >= lat_corte_norte and y_v >= lat_corte_norte:
+        arestas_norte_mapa.append((u, v, d))
+
+# Ordena do extremo Norte (maior latitude) para o Sul, facilitando a leitura visual junto ao mapa
+arestas_norte_mapa.sort(key=lambda x: max(posicoes[x[0]][1], posicoes[x[1]][1]), reverse=True)
+
+for u, v, d in arestas_norte_mapa:
+    # Garante que a cidade mais ao norte apareça primeiro na leitura
+    if posicoes[u][1] < posicoes[v][1]:
+        u, v = v, u
+        
+    dist_km = d['weight']
+    if d.get('fixa', False):
+        status = "1 (Fixa)"
+        qtd_fixos_norte += 1
+    else:
+        status = "1"
+        total_km_norte += dist_km
+        qtd_novos_norte += 1
+        
+    linhas_norte.append(f"X({u}; {v}) & {status} & {dist_km:.2f} \\\\")
+    linhas_norte.append("\\hline")
+
+with open("tabela_regiao_norte_latex.txt", "w", encoding="utf-8") as f:
+    f.write("\\begin{table}[htbp]\n")
+    f.write("    \\centering\n")
+    f.write("    \\caption{Resultados da Árvore Geradora Mínima para a Região Norte do Tocantins (Fonte: Dados da pesquisa).}\n")
+    f.write("    \\label{tab:resultados_norte}\n")
+    f.write("    \\scriptsize\n")
+    f.write("    \\begin{tabular}{lcc}\n")
+    f.write("        \\hline\n")
+    f.write("        \\textbf{Variável} & \\textbf{Valor (0 ou 1)} & \\textbf{Distância (km)} \\\\\n")
+    f.write("        \\hline\n")
+    for linha in linhas_norte:
+        f.write("        " + linha + "\n")
+    f.write(f"        \\multicolumn{{2}}{{l}}{{\\textbf{{Comprimento total -- Região Norte ({qtd_novos_norte} novos enlaces):}}}} & \\textbf{{{total_km_norte:.2f}}} \\\\\n")
+    f.write("        \\hline\n")
+    f.write("    \\end{tabular}\n")
+    f.write("\\end{table}\n")
+
+print(f"Tabela gerada com sucesso! ({qtd_fixos_norte} enlace fixo + {qtd_novos_norte} novos enlaces = {total_km_norte:.2f} km)")
+
+print("\n--- COMPARATIVO DE OTIMIZAÇÃO: REGIÃO NORTE ---")
+
+lat_corte_norte = -8.45
+
+# 1. Soma todas as conexões possíveis da malha de fronteiras (Grafo Base G) na Região Norte
+km_malha_completa_norte = 0.0
+qtd_arestas_base_norte = 0
+
+for u, v, d in G.edges(data=True):
+    if posicoes[u][1] >= lat_corte_norte and posicoes[v][1] >= lat_corte_norte:
+        qtd_arestas_base_norte += 1
+        if not d.get('fixa', False):
+            km_malha_completa_norte += d['weight']
+
+# 2. Soma apenas as conexões escolhidas pela Árvore Geradora Mínima (MST) na Região Norte
+km_agm_norte = 0.0
+qtd_arestas_agm_norte = 0
+
+for u, v, d in mst.edges(data=True):
+    if posicoes[u][1] >= lat_corte_norte and posicoes[v][1] >= lat_corte_norte:
+        qtd_arestas_agm_norte += 1
+        if not d.get('fixa', False):
+            km_agm_norte += d['weight']
+
+# 3. Calcula a economia (redução de extensão e enlaces redundantes eliminados)
+km_economizados_norte = km_malha_completa_norte - km_agm_norte
+percentual_economia = (km_economizados_norte / km_malha_completa_norte) * 100
+arestas_eliminadas = qtd_arestas_base_norte - qtd_arestas_agm_norte
+
+print(f"Malha Completa (Grafo G - {qtd_arestas_base_norte} enlaces): {km_malha_completa_norte:.2f} km")
+print(f"Solução Otimizada (AGM - {qtd_arestas_agm_norte} enlaces): {km_agm_norte:.2f} km")
+print(f"Redução / Economia Líquida: {km_economizados_norte:.2f} km ({percentual_economia:.2f}% de redução)")
+print(f"Enlaces redundantes (ciclos) eliminados: {arestas_eliminadas}")
 plt.show()

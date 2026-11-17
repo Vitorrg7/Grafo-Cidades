@@ -1,0 +1,111 @@
+\begin{table}[htbp]
+    \centering
+    \caption{Resultados da Árvore Geradora Mínima para a Região Norte do Tocantins (Fonte: Dados da pesquisa).}
+    \label{tab:resultados_norte}
+    \scriptsize
+    \begin{tabular}{lcc}
+        \hline
+        \textbf{Variável} & \textbf{Valor (0 ou 1)} & \textbf{Distância (km)} \\
+        \hline
+        X(São Sebastião do Tocantins; Buriti do Tocantins) & 1 & 8.12 \\
+        \hline
+        X(São Sebastião do Tocantins; Esperantina) & 1 & 47.59 \\
+        \hline
+        X(Carrasco Bonito; Buriti do Tocantins) & 1 & 31.76 \\
+        \hline
+        X(Carrasco Bonito; Sampaio) & 1 & 20.39 \\
+        \hline
+        X(Sampaio; Augustinópolis) & 1 & 14.71 \\
+        \hline
+        X(Praia Norte; Augustinópolis) & 1 & 13.23 \\
+        \hline
+        X(Augustinópolis; Araguatins) & 1 & 35.25 \\
+        \hline
+        X(Augustinópolis; Axixá do Tocantins) & 1 & 21.16 \\
+        \hline
+        X(São Miguel do Tocantins; Sítio Novo do Tocantins) & 1 & 9.97 \\
+        \hline
+        X(Sítio Novo do Tocantins; Axixá do Tocantins) & 1 & 15.96 \\
+        \hline
+        X(Sítio Novo do Tocantins; Itaguatins) & 1 & 27.24 \\
+        \hline
+        X(Itaguatins; Maurilândia do Tocantins) & 1 & 21.83 \\
+        \hline
+        X(Maurilândia do Tocantins; Tocantinópolis) & 1 & 46.16 \\
+        \hline
+        X(São Bento do Tocantins; Cachoeirinha) & 1 & 15.45 \\
+        \hline
+        X(Cachoeirinha; Luzinópolis) & 1 & 14.49 \\
+        \hline
+        X(Luzinópolis; Nazaré) & 1 & 33.66 \\
+        \hline
+        X(Tocantinópolis; Aguiarnópolis) & 1 & 29.79 \\
+        \hline
+        X(Ananás; Riachinho) & 1 & 13.27 \\
+        \hline
+        X(Ananás; Angico) & 1 & 29.17 \\
+        \hline
+        X(Nazaré; Santa Terezinha do Tocantins) & 1 & 7.95 \\
+        \hline
+        X(Nazaré; Angico) & 1 & 32.59 \\
+        \hline
+        X(Xambioá; Araguanã) & 1 & 26.06 \\
+        \hline
+        X(Xambioá; Piraquê) & 1 & 53.58 \\
+        \hline
+        X(Santa Terezinha do Tocantins; Palmeiras do Tocantins) & 1 & 24.93 \\
+        \hline
+        X(Aguiarnópolis; Palmeiras do Tocantins) & 1 & 11.97 \\
+        \hline
+        X(Palmeiras do Tocantins; Darcinópolis) & 1 & 28.46 \\
+        \hline
+        X(Darcinópolis; Wanderlândia) & 1 & 30.98 \\
+        \hline
+        X(Piraquê; Wanderlândia) & 1 & 50.53 \\
+        \hline
+        X(Wanderlândia; Araguaína) & 1 & 52.03 \\
+        \hline
+        X(Wanderlândia; Babaçulândia) & 1 & 59.04 \\
+        \hline
+        X(Carmolândia; Araguaína) & 1 & 35.36 \\
+        \hline
+        X(Muricilândia; Aragominas) & 1 & 21.42 \\
+        \hline
+        X(Muricilândia; Santa Fé do Araguaia) & 1 & 12.83 \\
+        \hline
+        X(Aragominas; Araguaína) & 1 & 43.50 \\
+        \hline
+        X(Araguaína; Colinas do Tocantins) & 1 (Fixa) & 0.00 \\
+        \hline
+        X(Babaçulândia; Filadélfia) & 1 & 45.08 \\
+        \hline
+        X(Filadélfia; Goiatins) & 1 & 65.78 \\
+        \hline
+        X(Pau D'Arco; Arapoema) & 1 & 39.31 \\
+        \hline
+        X(Nova Olinda; Bandeirantes do Tocantins) & 1 & 36.99 \\
+        \hline
+        X(Nova Olinda; Palmeirante) & 1 & 79.62 \\
+        \hline
+        X(Arapoema; Bernardo Sayão) & 1 & 39.05 \\
+        \hline
+        X(Barra do Ouro; Goiatins) & 1 & 58.76 \\
+        \hline
+        X(Goiatins; Campos Lindos) & 1 & 99.02 \\
+        \hline
+        X(Bandeirantes do Tocantins; Bernardo Sayão) & 1 & 44.21 \\
+        \hline
+        X(Bandeirantes do Tocantins; Colinas do Tocantins) & 1 & 46.38 \\
+        \hline
+        X(Bernardo Sayão; Juarina) & 1 & 49.79 \\
+        \hline
+        X(Juarina; Couto Magalhães) & 1 & 49.23 \\
+        \hline
+        X(Itapiratins; Tupiratins) & 1 & 4.61 \\
+        \hline
+        X(Itapiratins; Itacajá) & 1 & 45.02 \\
+        \hline
+        \multicolumn{2}{l}{\textbf{Comprimento total -- Região Norte (48 novos enlaces):}} & \textbf{1643.30} \\
+        \hline
+    \end{tabular}
+\end{table}
